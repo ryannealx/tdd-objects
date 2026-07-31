@@ -12,6 +12,7 @@
  */
 export function getCohort(student) {
   // TODO
+  return student.cohort;
 }
 
 /**
@@ -31,6 +32,11 @@ export function getCohort(student) {
  */
 export function sortStudents(studentA, studentB) {
   // TODO
+  if (studentA.name <= studentB.name) {
+    return studentA;
+  } else {
+    return studentB;
+  }
 }
 
 /**
@@ -48,6 +54,7 @@ export function sortStudents(studentA, studentB) {
  */
 export function makeFlag(color, icon) {
   // TODO
+  return { color: color, icon: icon };
 }
 
 /**
@@ -64,6 +71,7 @@ export function makeFlag(color, icon) {
  */
 export function increment(count) {
   // TODO
+  return { value: count.value + 1 };
 }
 
 /**
@@ -91,6 +99,7 @@ export function increment(count) {
  */
 export function getTaxicabDistance(from, to) {
   // TODO
+  return Math.abs(from.x - to.x) + Math.abs(from.y - to.y);
 }
 
 /**
@@ -107,6 +116,7 @@ export function getTaxicabDistance(from, to) {
  */
 export function getHerbivores(animals) {
   // TODO
+  return animals.filter((animal) => animal.isHerbivore);
 }
 
 /**
@@ -123,6 +133,9 @@ export function getHerbivores(animals) {
  */
 export function getCarnivoreNames(animals) {
   // TODO
+  return animals
+    .filter((animal) => animal.isCarnivore)
+    .map((animal) => animal.name);
 }
 
 /**
@@ -144,7 +157,11 @@ export function getCarnivoreNames(animals) {
  */
 export function getTotalCost(cart) {
   // TODO
-}
+  return cart.reduce(
+    (runningTotal, item) => runningTotal + item.price * item.quantity,
+    0,
+  );
+} // struggled with this pretty bad
 
 /**
  * Zip is an operation that merges two arrays into a single object.
@@ -164,6 +181,11 @@ export function getTotalCost(cart) {
  */
 export function zip(keys, values) {
   // TODO
+  const result = {};
+  for (let i = 0; i < keys.length; i++) {
+    result[keys[i]] = values[i];
+  }
+  return result;
 }
 
 /**
@@ -180,4 +202,14 @@ export function zip(keys, values) {
  */
 export function countCharacters(word) {
   // TODO
+  const counts = {};
+  for (let i = 0; i < word.length; i++) {
+    if (word[i] in counts) {
+      counts[word[i]] = counts[word[i]] + 1;
+    } else {
+      counts[word[i]] = 1;
+    }
+  }
+  return counts;
 }
+// this one felt like a nightmare, practice problems similar to it
